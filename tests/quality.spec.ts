@@ -2,17 +2,16 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { VIEWS, THEMES, PAGES, pageIn } from './helpers';
 
-// One test per view x theme, each covering every page, so a failure names exactly where it broke.
+// Grouped by view x theme, so a failure names exactly where it broke.
 for (const view of VIEWS) for (const theme of THEMES) {
   test.describe(`${view} / ${theme}`, () => {
-    test('no accessibility violations (axe, WCAG 2.2 AA)', async ({ browser }) => {
+    // One test per page: axe is slow, and this way pages are checked in parallel
+    for (const path of PAGES) test(`no accessibility violations on ${path} (axe, WCAG 2.2 AA)`, async ({ browser }) => {
       const page = await pageIn(browser, view, theme, { reducedMotion: true });
-      for (const path of PAGES) {
-        await page.goto(path);
-        await page.evaluate(() => document.fonts.ready);
-        const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
-        expect.soft(violations.map((v) => `${path} ${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
-      }
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
     });
 
     test('no horizontal scroll on a 390px phone', async ({ browser }) => {
