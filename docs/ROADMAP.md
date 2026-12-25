@@ -1,8 +1,6 @@
 # Roadmap & ideas log
 
-> **FREEZE: November 2026 (owner decision, 2026-10-25).** The portfolio (v3) is frozen.
-> The **only** allowed changes are updates to his **personal projects** (Super Notes, Expense Tracker): status, live links when they come out of maintenance, new features.
-> No copy polishing, no new sections, no redesigns, no client-work edits. If Vatsal asks for any of those in November, remind him of this freeze first.
+> The November 2026 freeze is over.
 
 Ideas are logged here so they aren't lost. The current focus is **content and deployment first**; the experiments come after.
 
@@ -11,7 +9,8 @@ Ideas are logged here so they aren't lost. The current focus is **content and de
 - [ ] Review and refine all copy (hero, journey, work, projects) with Vatsal
 - [ ] Add real photos and project screenshots as they become available
 - [ ] Decide domain + server, then deploy the portfolio
-- [ ] Deploy Django apps on subdomains (`notes.<domain>`, `expense.<domain>`) and link them via `live:` in each project file
+- [x] Expense Tracker live and linked (29 Nov 2026)
+- [ ] Deploy Super Notes, then link it via `live:`
 
 ## Later: VBlog v2, the public-facing project
 

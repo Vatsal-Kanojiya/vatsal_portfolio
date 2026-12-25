@@ -21,8 +21,20 @@ const roles = (await getCollection('experience', visible)).sort((a, b) => a.data
             <p class="font-mono text-xs uppercase tracking-[.15em] text-muted">{data.period}</p>
           </header>
           {data.intro && <p class="mb-8 max-w-2xl text-lg leading-relaxed" data-reveal>{data.intro}</p>}
-          <div class="grid gap-4 sm:grid-cols-2">
-            {data.highlights.map((h, i) => (
+          {[false, true].map((folded) => {
+            const cards = data.highlights.filter((h) => h.folded === folded);
+            if (!cards.length) return null;
+            const Grid = folded ? 'details' : Fragment;
+            return (
+              <Grid {...(folded && { class: 'group/more mt-6' })}>
+                {folded && (
+                  <summary class="flex cursor-pointer list-none items-center gap-3 text-sm font-medium transition hover:text-accent [&::-webkit-details-marker]:hidden">
+                    <span class="font-mono text-xl text-accent transition group-open/more:rotate-45" aria-hidden="true">+</span>
+                    {cards.length} more from this role, also told in the projects above
+                  </summary>
+                )}
+          <div class={`grid gap-4 sm:grid-cols-2 ${folded ? 'mt-6' : ''}`}>
+            {cards.map((h, i) => (
               <div class="ui-card ui-tape group rounded-2xl border border-line bg-bg p-6 transition duration-500 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_20px_40px_-24px_var(--accent)]"
                 data-reveal style={`--d:${(i % 2) * 90}ms`}>
                 <h4 class="font-medium tracking-tight transition group-hover:text-accent">{h.title}</h4>
@@ -35,6 +47,9 @@ const roles = (await getCollection('experience', visible)).sort((a, b) => a.data
               </div>
             ))}
           </div>
+              </Grid>
+            );
+          })}
         </article>
       ))}
     </div>

@@ -15,6 +15,8 @@ const links = [
       Building something that has to <em class="text-accent">just work?</em>
     </h2>
     <p class="mx-auto mt-6 max-w-lg text-lg text-muted" data-reveal style="--d:160ms">{profile.openTo} I reply to every message.</p>
+    <!-- email_off stops Cloudflare from hiding the address from readers without JavaScript -->
+    <Fragment set:html={'<!--email_off-->'} />
     <div class="mt-10 flex flex-wrap items-center justify-center gap-3" data-reveal style="--d:240ms">
       <a href={`mailto:${profile.email}`} class="ui-pill ui-btn inline-flex items-center gap-2 rounded-full bg-ink px-8 py-4 font-medium text-bg transition hover:bg-accent">
         Say hello →
@@ -39,6 +41,7 @@ const links = [
         </li>
       ))}
     </ul>
+    <Fragment set:html={'<!--/email_off-->'} />
   </div>
 </section>
 

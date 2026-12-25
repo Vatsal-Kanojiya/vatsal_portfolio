@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import profile from '../data/profile.json';
+
+// The same facts as the rest of the site, grouped by what a forward deployed or solutions role needs.
+const needs = [
+  { need: 'Understand the business first',
+    text: 'I spent a year selling to businesses as a graduate apprentice at Godrej & Boyce, sitting at the table with clients. Today I run requirement workshops, and I learn how the business works before I model it.',
+    href: '/#journey', link: 'My path' },
+  { need: 'Make sense of what is already there',
+    text: 'I replaced an undocumented app with no access to its source code. I drove the app, watched the database, worked out the rules and designed the new system.',
+    href: '/projects/networking-platform/#legacy', link: 'The legacy rebuild' },
+  { need: 'Ship in stages, and keep it traceable',
+    text: 'I took a vending operator’s ERP to production one module at a time, as the sole developer of its operations core. The system went through about 390 dated changes in roughly six months, and each rule is traced to the change that introduced it.',
+    href: '/projects/vending-erp/', link: 'Vending ERP' },
+  { need: 'Find the cause when it breaks',
+    text: 'A mass send took a client’s site down. A bigger server didn’t help. I measured the real cost, moved the work to background jobs overnight, and downloads worked the next morning.',
+    href: '/projects/institute-erp/#results-day', link: 'The results-day outage' },
+  { need: 'Leave something people can run without me',
+    text: 'Switching a messaging vendor is a setting, not a code change. The HR app is set up for each client from one form.',
+    href: '/projects/notification-router/#vendors', link: 'The notification router' },
+  { need: 'Work across people',
+    text: 'I own delivery across 5–6 concurrent client projects and coordinate a 4-person team across backend, web, mobile and documentation.',
+    href: '/#work', link: 'Experience' },
+];
+---
+<Base title="Forward deployed engineer" description="For forward deployed, solutions and problem-solver roles: how Vatsal Kanojiya learns a business, ships in stages and fixes what breaks. One page, with proof.">
+  <article class="mx-auto max-w-4xl px-6 pt-32 pb-20">
+    <a href="/" class="font-mono text-xs uppercase tracking-[.2em] text-muted transition hover:text-accent print:hidden">← Home</a>
+    <h1 class="mt-10 font-display text-5xl leading-[1.02] tracking-tight sm:text-6xl">I learn how a business works, <em class="text-accent">then ship the system it runs on.</em></h1>
+    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">For forward deployed, solutions and problem-solver roles. These are the same facts as on the rest of the site, grouped by what the job needs.</p>
+
+    <dl class="ui-card mt-12 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-surface">
+      {needs.map((n) => (
+        <div class="grid gap-2 p-6 sm:grid-cols-[1fr_1.6fr] sm:gap-8 sm:p-8">
+          <dt class="font-display text-xl leading-snug tracking-tight sm:text-2xl">{n.need}</dt>
+          <dd class="leading-relaxed">{n.text} <a href={n.href} class="whitespace-nowrap font-medium text-accent underline underline-offset-4 transition hover:text-ink">{n.link} →</a></dd>
+        </div>
+      ))}
+    </dl>
+
+    <h2 class="mt-14 font-display text-3xl tracking-tight">What to know up front</h2>
+    <ul class="mt-5 max-w-2xl list-disc space-y-3 pl-5 leading-relaxed marker:text-accent">
+      <li>I’m a backend engineer. My JavaScript is Frappe Desk work and small Vue fixes, not a full frontend role.</li>
+      <li>My client systems run on ERPNext and Frappe, a Python web framework. My Django and PostgreSQL work is in my own products.</li>
+      <li>Client names are withheld. The engineering is shown in full.</li>
+    </ul>
+
+    <div class="mt-12 flex flex-wrap items-center gap-3">
+      <a href={profile.links.resume} download class="ui-pill ui-btn inline-flex items-center rounded-full bg-ink px-6 py-3 text-sm font-medium text-bg transition hover:bg-accent">Download résumé</a>
+      <Fragment set:html={'<!--email_off-->'} />
+      <a href={`mailto:${profile.email}`} class="ui-pill inline-flex items-center rounded-full border border-line bg-surface px-6 py-3 text-sm font-medium transition hover:border-accent hover:text-accent">Email me</a>
+      <Fragment set:html={'<!--/email_off-->'} />
+    </div>
+  </article>
+</Base>

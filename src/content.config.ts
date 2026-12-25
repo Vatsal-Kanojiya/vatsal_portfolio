@@ -22,8 +22,15 @@ const projects = defineCollection({
       status: z.enum(['live', 'in-progress', 'archived']).default('in-progress'),
       statusLabel: z.string().optional(), // free text that overrides the status pill, e.g. "In production · client work"
       note: z.string().optional(), // one honest line under the card, e.g. how it was built
+      // Hard problems, told as problem → constraint → decision → result. They open the project page at #<id>;
+      // `home` (1, 2, …) also lists the case under "Hard problems" on the home page, with `short` as its one line.
+      cases: z.array(z.object({
+        id: z.string(), title: z.string(), problem: z.string(), constraint: z.string(), decision: z.string(), result: z.string(),
+        home: z.number().optional(), short: z.string().optional(),
+      })).default([]),
       points: z.array(z.string()).default([]), // 2–3 card highlights: mechanism → rule → failure prevented
-      repo: z.url().optional(),
+      repo: z.url().optional(), // only if the public can open it
+      sourceNote: z.string().optional(), // shown instead of the source link, e.g. "Source is private for now"
       live: z.url().optional(),
       cover: image().optional(),
       highlights: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
@@ -56,7 +63,9 @@ const experience = defineCollection({
     period: z.string(),
     order: z.number(),
     intro: z.string().optional(),
-    highlights: z.array(z.object({ title: z.string(), text: z.string(), tags: z.array(z.string()).default([]) })),
+    highlights: z.array(z.object({ title: z.string(), text: z.string(), tags: z.array(z.string()).default([]),
+      folded: z.boolean().default(false), // already told by a project: sits under "More from this role"
+    })),
     hidden: z.boolean().default(false),
   }),
 });

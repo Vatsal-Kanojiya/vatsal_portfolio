@@ -3,7 +3,8 @@
   "role": "Python Backend Engineer",
   "location": "Bengaluru, India",
   "headline": "Python backend engineer. I turn messy business operations into shipped systems: billing, inventory, payments.",
-  "intro": "Production ERP, billing, HR and payment systems on Frappe/ERPNext, and my own products on Django, DRF, Celery and PostgreSQL. Most of my work is data models, APIs, background jobs and the rules that keep money and stock correct when two things happen at once.",
+  "intro": "Four client systems in production and one in pilot since 2023, on ERPNext and Frappe, a Python web framework. My own products run on Django, Celery and PostgreSQL.",
+  "description": "Python backend engineer in Bengaluru. Billing, inventory and payment systems in production, and the hard problems behind them. Django, PostgreSQL, Frappe.",
   "careerStart": "2023-12-01",
   "email": "vatsalkanojiya@gmail.com",
   "links": {
@@ -11,7 +12,7 @@
     "linkedin": "https://www.linkedin.com/in/vatsal-kanojiya-615a10132",
     "resume": "/Vatsal_Kanojiya_Resume.pdf"
   },
-  "openTo": "Open to backend roles — Django, Python, PostgreSQL.",
+  "openTo": "Open to Python backend and forward deployed roles.",
   "stats": [
     { "value": "{years}", "label": "years shipping production backends" },
     { "value": "~300", "label": "API endpoints behind one backend and three front ends" },

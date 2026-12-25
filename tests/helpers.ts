@@ -2,7 +2,7 @@ import type { Browser, Page } from '@playwright/test';
 
 export const VIEWS = ['editorial', 'paper', 'terminal', 'display'] as const;
 export const THEMES = ['light', 'dark'] as const;
-export const PAGES = ['/', '/projects/super-notes/', '/this-page-does-not-exist/'] as const;
+export const PAGES = ['/', '/projects/super-notes/', '/projects/networking-platform/', '/forward-deployed/', '/this-page-does-not-exist/'] as const;
 export type View = (typeof VIEWS)[number];
 export type Theme = (typeof THEMES)[number];
 

@@ -13,6 +13,15 @@ points:
   - "Operations: fees split into 1–3 instalments with the total enforced on the server, and one click on collection posts the order, receipt and invoice with tax, advance allocated."
   - "Dashboards: follow-up boards with Overdue, Today and Upcoming cards for admissions and payment chasing, plus fee-receivable and teacher-payable reports (carry-forward + payable − paid = balance)."
   - "Engineering: a single send of result links overloaded the server because each click rendered a PDF. I moved rendering into one background job per student, uploading to S3, so each link only redirects."
+cases:
+  - id: results-day
+    home: 5
+    title: Results day took the site down
+    short: "Tens of thousands of result links went out at once, and every click rendered a PDF."
+    problem: "Tens of thousands of messages went out in one batch, each with a link to a result PDF rendered on click. Everyone clicked within the same hour and the site went down."
+    constraint: "A bigger server had already failed to help, and rendering the PDFs one after another would have taken most of a day."
+    decision: "I raised the worker count and queued one background job per student. Each job renders the PDF, uploads it to S3 and stores the link, so a click only redirects."
+    result: "Fixed overnight. Downloads worked the next morning, and the server no longer renders on click."
 highlights:
   - { value: "32", label: "document types in a custom academic layer" }
   - { value: "10", label: "reports" }
@@ -37,7 +46,7 @@ features:
 The institute sends each student a monthly report of the tests they took. The send went out in a single batch: tens of thousands of messages at once, each with a link to the student's result PDF.
 
 - **What broke.** Each link hit an endpoint that rendered the PDF on request, and each PDF cost one to two seconds of SQL queries and API calls. At normal traffic that was fine. With everyone clicking within the same hour, the workers were exhausted and the site went down.
-- **Finding the cause.** The messaging vendor blamed bandwidth. The server was upgraded and it still failed, which ruled out raw capacity. I measured the per-PDF cost on a local bench and confirmed that synchronous rendering alone was enough to exhaust the workers.
+- **Finding the cause.** The first suspicion was bandwidth. The server was upgraded and it still failed, which ruled out raw capacity. I measured the per-PDF cost on a local bench and confirmed that synchronous rendering alone was enough to exhaust the workers.
 - **Containment.** The site went into maintenance mode to stop the overload.
 - **The fix, overnight.** Rendering tens of thousands of PDFs one after another would have taken most of a day, so I raised the long-queue worker count and queued one background job per student. Each job renders the PDF in memory, uploads it to S3 and stores a pre-signed link on the student's record. The result link now only looks up that record and redirects, so the server never renders on click. Downloads worked the next morning.
 - **What I'd do before the next blast.** Precompute expensive output before a mass send, keep heavy work in background jobs, and roll out in stages (say a thousand first) or load-test the endpoint first.

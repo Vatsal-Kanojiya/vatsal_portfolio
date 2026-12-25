@@ -23,8 +23,10 @@ Astro 7 (static output) + Tailwind CSS v4 (`@tailwindcss/vite`). No client frame
 - `src/data/profile.json`: name, headline, stats, skills, the "How I work" steps, links
 - `src/content/{journey,experience,projects}/*.md`: one file per entry. The schema is in `src/content.config.ts`. `hidden: true` hides an entry.
   - Projects with `kind: showcase` are the flagship cards; `kind: more` sit in the collapsible "More client work" block. Both get a page at `/projects/<file-name>/`. `kind: early` (2023 work) is currently hidden.
+  - `cases`: hard problems told as problem → constraint → decision → result, at `/projects/<file-name>/#<case id>`. `home: <n>` plus `short` lists a case in the home page's "Hard problems" section (`Problems.astro`).
+  - `repo` only for repositories the public can open; otherwise `sourceNote`.
   - Card fields: `statusLabel` (free-text status pill), `points` (2–3 highlights, written mechanism → rule → failure prevented), `note` (one honest line, e.g. how it was built).
-- `src/components/`: one component per home-page section. `src/pages/projects/[slug].astro` is the project page.
+- `src/components/`: one component per home-page section. `src/pages/projects/[slug].astro` is the project page. `src/pages/forward-deployed.astro` regroups the same facts for forward deployed / solutions roles.
 - `src/styles/global.css`: **design tokens**. Colours are CSS variables on `:root` and `[data-theme="dark"]`, mapped to Tailwind via `@theme inline` (`bg-bg`, `text-ink`, `text-muted`, `border-line`, `text-accent`, `bg-band`, …). Always use tokens, never hard-coded colours, so themes and views keep working.
 - `src/layouts/Base.astro`: sets the theme before paint (localStorage `theme`, else the system preference), adds the `js` class, and runs the `[data-reveal]` scroll-reveal observer.
 - `docs/ROADMAP.md`: what's next and the parked ideas. **Read it before starting feature work.**
@@ -36,6 +38,8 @@ Astro 7 (static output) + Tailwind CSS v4 (`@tailwindcss/vite`). No client frame
 - No phone number anywhere on the site.
 - Facts come from Vatsal's résumé, his repos or him. Don't invent achievements, numbers or story details. If something is missing, leave a clear TODO and ask.
 - Write feature descriptions in plain user terms. Keep technical depth to a short "under the hood" section.
+
+- Email links sit between `<!--email_off-->` comments, or Cloudflare hides the address from readers without JavaScript.
 
 ## Views (switchable looks over the same content)
 

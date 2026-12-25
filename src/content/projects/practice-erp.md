@@ -14,6 +14,13 @@ points:
   - "Operations: projects and tasks are generated per filing period from templates, and work logs build timesheets automatically, so billable work is captured without re-entry."
   - "Reports: a bill-gap report expands each recurring service into its billing cycles (monthly, quarterly, half-yearly, yearly) and shows which periods are billed, missing or over-billed, with the amount pending."
   - "Engineering: every bill line is tied to the exact service period it covers, and the server blocks billing a period twice (within or across bills) or leaving a gap."
+cases:
+  - id: billing-gaps
+    title: Bill every period once, and miss none
+    problem: "Services recur monthly, quarterly, half-yearly or yearly. A period can be billed twice, or forgotten."
+    constraint: "The rule has to hold within a bill, across bills, and for imports as well as forms."
+    decision: "Every bill line is tied to the exact period it covers, and the server refuses an overlap or a gap."
+    result: "The server refuses a bill that repeats or skips a period, and a bill-gap report shows what is still pending per client."
 highlights:
   - { value: "14", label: "script reports" }
   - { value: "32", label: "dashboard blocks" }

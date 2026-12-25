@@ -6,7 +6,7 @@ import profile from '../data/profile.json';
 import { views, defaultView } from '../lib/views';
 
 interface Props { title?: string; description?: string; /** Extra schema.org objects for this page */ structuredData?: object[] }
-const { title, description = profile.intro, structuredData = [] } = Astro.props;
+const { title, description = profile.description, structuredData = [] } = Astro.props;
 const pageTitle = title ? `${title} · ${profile.name}` : `${profile.name} — ${profile.role}`;
 const ogImage = new URL('/og.png', Astro.site);
 // data-only="<view>" shows an element only in that view; data-hide="<view> …" hides it in those views.

@@ -12,9 +12,6 @@ highlights:
     text: Built for an accounting firm, it surfaced unbilled overtime against contracted scope.
     tags: [Billing]
   - title: Recurring-task engine
-    text: Auto-generation, reassignment tracking and multi-channel dispatch. Automated recurring regulatory filings and subscription billing.
+    text: Auto-generation, reassignment tracking and multi-channel dispatch. Automated recurring regulatory filings and recurring sales orders.
     tags: [Schedulers]
-  - title: OTP-secured results portal
-    text: Delivered individualised S3-hosted result PDFs over messaging and email, with background jobs handling bulk dispatch.
-    tags: [AWS S3, Background jobs]
 ---

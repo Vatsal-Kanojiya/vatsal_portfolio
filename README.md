@@ -1,6 +1,6 @@
 # vatsal_portfolio
 
-Personal portfolio of Vatsal Kanojiya. Built with **Astro + React + Tailwind CSS**, plus Motion for the scroll timeline.
+Personal portfolio of Vatsal Kanojiya. Built with **Astro + Tailwind CSS**, no client framework.
 
 ```bash
 nvm use          # Node 24 (see .nvmrc)
@@ -41,5 +41,7 @@ Put images in `src/assets/photos/`. They are optimised automatically at build ti
     - { src: ../../assets/photos/super-notes-chat.png, caption: Asking a question with citations }
   ```
 - **Live demo button:** add `live: https://notes.yourdomain.com` and set `status: live`.
+- **Source link:** add `repo:` only if the repository is public; otherwise use `sourceNote:`.
+- **Hard problems:** add `cases:` (problem, constraint, decision, result). Give a case a `home:` number to list it on the home page.
 
 Until real images exist, projects show a generated line-art cover.
