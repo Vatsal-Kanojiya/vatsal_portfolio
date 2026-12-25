@@ -4,8 +4,8 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  // Set SITE_URL at build time (deploy/.env); the fallback is a placeholder until the domain is final
-  site: process.env.SITE_URL ?? 'https://vatsalkanojiya.dev',
+  // deploy/.env sets SITE_URL at build time; the fallback is the live domain
+  site: process.env.SITE_URL ?? 'https://argonizedchoas.com',
   integrations: [sitemap({ filter: (page) => !page.endsWith('/404/') })],
   // CSS is ~14 KB gzipped: inlining it removes a render-blocking request on first visit
   build: { inlineStylesheets: 'always' },

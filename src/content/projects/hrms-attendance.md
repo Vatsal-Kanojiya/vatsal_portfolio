@@ -13,6 +13,13 @@ points:
   - "One settings form drives behaviour per client (check-in channel per employee, geofence per branch, auto-attendance shifts, half-day shifts, go-live date), so a new client is configuration, not code."
   - "An absence regularisation engine scores every employee-day in a range and lists only the days that need action, with a plain reason and a one-click fix. Month-end HR chasing became a self-service worklist."
   - "Rule-based bulk shift assignment with an overlap pre-check and a savepoint per assignment, so one bad row doesn't sink the batch."
+cases:
+  - id: month-end
+    title: Month-end attendance chasing
+    problem: "HR spent month-end chasing corrections for missed punches, leave and on-duty days."
+    constraint: "It had to work for every client on one app, without editing the HRMS core."
+    decision: "An engine checks every employee-day in a range, with seven bulk queries for the whole range, and lists only the days that need action."
+    result: "Employees fix their own days from a list with a plain reason and a one-click fix. A new client is configuration, not code."
 highlights:
   - { value: "48", label: "API endpoints for the mobile app, desk and dashboards" }
   - { value: "11", label: "live action cards on the HR and employee workspaces" }

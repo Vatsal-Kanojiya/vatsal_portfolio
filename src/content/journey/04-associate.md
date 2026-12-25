@@ -5,4 +5,4 @@ place: Associate Software Engineer · 360 IT Hub, Bengaluru
 kind: work
 order: 4
 ---
-Payroll reports, timesheet-to-billing, recurring task engines and a public results portal: real users, real money and real deadlines from the first month.
+Payroll reports, timesheet-to-billing and recurring task engines: real users, real money and real deadlines from the first month.

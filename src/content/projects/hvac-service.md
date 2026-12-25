@@ -27,5 +27,3 @@ features:
 - **Technician dashboard.** My open visits, with equipment, address and whether the job comes from an installation or a warranty. Managers can switch between technicians.
 - **Customer 360.** Equipment and contracts with Active or Expired badges, warrantied units and the service history.
 - **Five reports.** Contract status (active, expiring in 90 days, expired, visits done and pending), a visit and schedule SLA report including pending installations, installation and warranty by serial number, and a visit report with spares value.
-
-<!-- TODO(Vatsal): status is "Pilot · in refinement" per your decision; update when it goes to production. Confirm your role on it. -->

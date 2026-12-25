@@ -15,19 +15,19 @@ const { project, next, index } = Astro.props;
 const { data } = project;
 const { Content } = await render(project);
 // Reading time from everything on the page a reader would read (~220 words per minute)
-const words = [project.body ?? '', data.summary, ...data.features.flatMap((f) => [f.title, f.text])].join(' ').split(/\s+/).filter(Boolean).length;
+const words = [project.body ?? '', data.summary, ...data.features.flatMap((f) => [f.title, f.text]), ...data.cases.flatMap((c) => [c.title, c.problem, c.constraint, c.decision, c.result])].join(' ').split(/\s+/).filter(Boolean).length;
 const minutes = Math.max(1, Math.round(words / 220));
 // Search engines: describe the project as software, with a breadcrumb back to the projects list
 const pageUrl = new URL(`/projects/${project.id}/`, Astro.site).href;
 const structuredData = [
   {
     '@context': 'https://schema.org',
-    '@type': data.repo ? 'SoftwareSourceCode' : 'CreativeWork',
+    '@type': data.live ? 'WebApplication' : data.repo ? 'SoftwareSourceCode' : 'CreativeWork',
     name: data.title,
     description: data.summary,
     url: pageUrl,
     ...(data.repo && { codeRepository: data.repo }),
-    ...(data.live && { sameAs: data.live }),
+    ...(data.live && { sameAs: data.live, applicationCategory: 'WebApplication', operatingSystem: 'Any' }),
     keywords: [...data.platforms, ...data.stack].join(', '),
     author: { '@type': 'Person', name: profile.name, url: Astro.site?.href },
   },
@@ -62,14 +62,39 @@ const structuredData = [
           ? <a href={data.live} target="_blank" rel="noopener" class="ui-pill ui-btn inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-bg transition hover:bg-accent">Open live app ↗</a>
           : <span class="ui-pill inline-flex items-center gap-2 rounded-full border border-dashed border-line px-6 py-3 text-sm text-muted">{data.statusLabel ?? 'Live demo coming soon'}</span>}
         {data.repo && <a href={data.repo} target="_blank" rel="noopener" class="ui-pill inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-sm font-medium transition hover:border-accent hover:text-accent">View source on GitHub ↗</a>}
+        {data.sourceNote && !data.repo && <span class="inline-flex items-center px-2 py-3 text-sm text-muted">{data.sourceNote}</span>}
       </div>
+      {data.note && <p class="mt-6 max-w-2xl text-sm leading-relaxed text-muted italic">{data.note}</p>}
     </header>
 
-    <div class="ui-card mt-14 overflow-hidden rounded-3xl border border-line" data-reveal>
-      {data.cover
-        ? <Image src={data.cover} alt={`${data.title} screenshot`} widths={[800, 1600]} sizes="(min-width: 896px) 56rem, 100vw" class="w-full" loading="eager" />
-        : <ProjectVisual title={data.title} seed={index + 3} class="aspect-[16/8] w-full" />}
-    </div>
+    {(data.cover || data.cases.length === 0) && (
+      <div class="ui-card mt-14 overflow-hidden rounded-3xl border border-line" data-reveal>
+        {data.cover
+          ? <Image src={data.cover} alt={`${data.title} screenshot`} widths={[800, 1600]} sizes="(min-width: 896px) 56rem, 100vw" class="w-full" loading="eager" />
+          : <ProjectVisual title={data.title} seed={index + 3} class="aspect-[16/8] w-full" />}
+      </div>
+    )}
+
+    {data.cases.length > 0 && (
+      <section class="mt-14">
+        <h2 class="font-display text-4xl tracking-tight">{data.cases.length > 1 ? 'The hard problems' : 'The hard problem'}</h2>
+        <div class="mt-8 space-y-5">
+          {data.cases.map((c) => (
+            <article id={c.id} class="ui-card scroll-mt-24 rounded-2xl border border-line bg-surface p-6 target:border-accent sm:p-8">
+              <h3 class="font-display text-2xl leading-tight tracking-tight">{c.title}</h3>
+              <dl class="mt-5 space-y-4 leading-relaxed">
+                {[['Problem', c.problem], ['Constraint', c.constraint], ['Decision', c.decision], ['Result', c.result]].map(([k, v]) => (
+                  <div class="grid gap-1 sm:grid-cols-[7.5rem_1fr] sm:gap-4">
+                    <dt class="font-mono text-[11px] uppercase tracking-wider text-accent sm:pt-1.5">{k}</dt>
+                    <dd class={k === 'Result' ? 'font-medium' : ''}>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
 
     {data.highlights.length > 0 && (
       <dl class={`ui-card mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line ${data.highlights.length >= 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
